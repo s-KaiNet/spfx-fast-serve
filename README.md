@@ -1,6 +1,6 @@
 # :rocket: SPFx Fast Serve
 
-A fast dev server for SharePoint Framework **1.24+** projects. Blazingly fast start, lightning-quick incremental updates with HMR and React Fast Refresh (no full page reloads), and a much smaller memory footprint.
+A fast dev server for SharePoint Framework **1.23+** projects. Blazingly fast start, lightning-quick incremental updates with HMR and React Fast Refresh (no full page reloads), and a much smaller memory footprint.
 
 > [!IMPORTANT]
 >
@@ -8,6 +8,7 @@ A fast dev server for SharePoint Framework **1.24+** projects. Blazingly fast st
 
 ## Highlights
 
+- **SPFx versions supported**: 1.23, 1.24
 - **Fast start:** ready in about 1-2 seconds, where `heft start` needs 13-19 seconds on the same projects.
 - **Fast edits:** a rebuild takes 50-150 ms, and the change is on the page 0.1-0.3 s after you save. React components keep their state (Fast Refresh), styles are swapped, all without a full page reload.
 - **Zero config:** one dev dependency. No global CLI, no changes to your build. Works in development mode only: production builds, packaging and deployment stay on Heft.
