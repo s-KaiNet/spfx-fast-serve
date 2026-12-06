@@ -148,7 +148,7 @@ npm run serve
 
 The debug query works on `localhost` only. When running on mobile, or bugs you can only reproduce on a device, `fast-serve` can serve a **deployed development package** through a tunnel you run yourself.
 
-1. Start a tunnel with a fixed host name that forwards to `https://localhost:4321` without verifying the certificate, for example [Microsoft Dev Tunnels](https://learn.microsoft.com/en-us/azure/developer/dev-tunnels/) (`devtunnel host -p 4321 --protocol https --allow-anonymous`), a named Cloudflare Tunnel, or ngrok with a paid fixed domain.
+1. Start a tunnel with a fixed host name that forwards to `https://localhost:4321` without verifying the certificate, for example [Microsoft Dev Tunnels](https://learn.microsoft.com/en-us/azure/developer/dev-tunnels/) (`devtunnel host -p 4321 --protocol https --allow-anonymous`), a named Cloudflare Tunnel, or ngrok with a fixed domain.
 2. In `config/serve.json` set `"hostname": "<tunnel host>"` and `"port": 443`.
 3. Build and deploy a development package once: `heft build` and `heft package-solution` **without** `--production`, then upload `sharepoint/solution/*.sppkg` to the app catalog.
 4. Add the plugin to `fast-serve/rspack.extend.mjs`:
@@ -161,7 +161,16 @@ The debug query works on `localhost` only. When running on mobile, or bugs you c
    }));
    ```
 
-5. Run `fast-serve` and open the page **without** the debug query, in a new tab.
+5. Create `fast-serve/config` and add
+
+   ```js
+   {
+    "$schema": "../node_modules/spfx-fast-serve-helpers/schema/config.schema.json",
+    "port": 4321
+   }
+   ```
+
+6. Run `fast-serve` and open the page **without** the debug query, in a new tab.
 
 HMR, the error overlay and terminal error forwarding work through the tunnel. Rebuild and redeploy the package when the tunnel host or the manifests change (new components, new externals); code edits don't need it.
 
